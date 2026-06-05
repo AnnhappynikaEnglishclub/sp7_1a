@@ -42,8 +42,8 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#0f0c29,#
 .fc-back .fc-img{width:100%;height:140px;object-fit:cover;border-radius:12px;margin-bottom:10px}
 .fc-back .fc-trans{font-size:1.2em;font-weight:800;color:#ffd200;margin-bottom:6px;word-break:break-word}
 .fc-back .fc-en{font-size:0.9em;color:#a0a0c0;word-break:break-word}
-.fc-audio{position:absolute;top:10px;right:10px;background:linear-gradient(135deg,#f093fb,#f5576c);border:2px solid #fff;border-radius:50%;width:46px;height:46px;font-size:1.4em;cursor:pointer;transition:all 0.3s;z-index:5;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(245,87,108,0.5)}
-.fc-audio:hover{background:linear-gradient(135deg,#f5576c,#ff6b6b);transform:scale(1.15);box-shadow:0 6px 16px rgba(245,87,108,0.7)}
+.fc-audio{position:absolute;top:12px;right:12px;background:linear-gradient(135deg,#f093fb,#f5576c);border:2px solid rgba(255,255,255,0.3);border-radius:50%;width:48px;height:48px;font-size:1.4em;cursor:pointer;transition:all 0.3s;z-index:5;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(240,147,251,0.4)}
+.fc-audio:hover{background:linear-gradient(135deg,#f5576c,#f093fb);transform:scale(1.15);box-shadow:0 6px 16px rgba(240,147,251,0.6)}
 .quiz-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:22px;padding:36px;text-align:center;margin-bottom:24px}
 .quiz-card h2{font-size:2.2em;font-weight:900;word-break:break-word}
 .quiz-card .qtype{color:#a0a0c0;font-size:1em;margin-top:6px}
@@ -162,32 +162,54 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#0f0c29,#
 .bingo-counter-bar .bc-fill-bg{width:100%;height:8px;background:rgba(255,255,255,0.08);border-radius:10px;overflow:hidden}
 .bingo-counter-bar .bc-fill{height:100%;background:linear-gradient(90deg,#4ade80,#22d3ee);border-radius:10px;transition:width 0.5s}
 @media(max-width:850px){
-  .sidebar{position:fixed;width:100%;height:auto;max-height:42vh;top:0;bottom:auto;border-right:none;border-bottom:1px solid rgba(255,255,255,0.08);border-radius:0 0 20px 20px;z-index:100;overflow-y:auto}
-  .sidebar-header{padding:14px 16px 10px}
-  .sidebar-header h1{font-size:1.1em}
-  .sidebar-header .sub{font-size:0.72em}
-  .sidebar-stats{padding:8px 16px;font-size:0.82em}
+  .sidebar{position:fixed;width:100%;height:auto;max-height:50vh;top:0;bottom:auto;border-right:none;border-bottom:1px solid rgba(255,255,255,0.08);border-radius:0 0 20px 20px;z-index:100;overflow-y:auto}
+  .sidebar-header{padding:12px 16px 8px}
+  .sidebar-header h1{font-size:1em}
+  .sidebar-header .sub{font-size:0.7em}
+  .sidebar-stats{padding:8px 16px;font-size:0.78em;flex-wrap:wrap;gap:8px}
   .xp-bar-side{margin:0 16px 8px}
-  .sidebar-nav{flex-direction:row;flex-wrap:wrap;justify-content:center;padding:6px;gap:4px}
-  .nav-btn{padding:7px 10px;font-size:0.82em;gap:6px}
+  .sidebar-nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:8px;gap:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .sidebar-nav::-webkit-scrollbar{display:none}
+  .nav-btn{padding:10px 14px;font-size:0.82em;gap:6px;white-space:nowrap;flex-shrink:0}
   .nav-btn .nav-icon{font-size:1.1em;width:22px}
   .nav-btn .nav-num{display:none}
-  .main-content{margin-left:0;margin-top:42vh;padding:16px}
-  .quiz-opts{grid-template-columns:1fr}
-  .match-cols{flex-direction:column;align-items:center}
-  .bingo-layout{flex-direction:column;align-items:center}
+  .main-content{margin-left:0;margin-top:50vh;padding:16px}
+  .task-header{flex-direction:column;align-items:flex-start;gap:8px}
+  .task-title{font-size:1.5em}
+  .task-score{font-size:1em}
+  .fc-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  .fc-card{height:220px}
+  .fc-front .fc-img,.fc-back .fc-img{height:100px}
+  .fc-front .fc-word{font-size:1.1em}
+  .fc-audio{width:40px;height:40px;font-size:1.2em}
+  .quiz-opts{grid-template-columns:1fr;gap:10px}
+  .quiz-opt{padding:16px;font-size:1em}
+  .quiz-card{padding:24px}
+  .quiz-card h2{font-size:1.6em}
+  .match-cols{flex-direction:column;align-items:stretch;gap:16px}
+  .match-col{min-width:100%}
+  .match-item{padding:16px;font-size:1em;min-height:50px}
+  .bingo-layout{gap:16px}
+  .bingo-caller-panel{padding:20px}
+  .bingo-caller-word{font-size:1.4em;min-height:45px}
   .bingo-grid-panel{grid-template-columns:repeat(3,1fr);gap:8px}
   .bingo-cell{height:70px;font-size:0.9em;padding:12px 8px}
-  .fc-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
-  .fc-card{height:240px}
-  .fc-front .fc-img,.fc-back .fc-img{height:100px}
-  .fc-audio{width:40px;height:40px;font-size:1.2em;top:8px;right:8px}
-  .odd-row{gap:12px}
-  .odd-card{min-width:140px;padding:14px}
-  .odd-card .odd-img{height:90px}
-  .fl-words{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
-  .task-title{font-size:1.4em}
-  .bingo-caller-word{font-size:1.4em}
+  .odd-row{gap:12px;flex-direction:column}
+  .odd-card{min-width:100%;max-width:100%;padding:16px}
+  .odd-card .odd-img{height:100px}
+  .odd-card .odd-word{font-size:1em}
+  .fl-words{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));padding:30px 20px}
+  .fl-word{font-size:1.2em}
+  .fl-target{font-size:1.3em}
+  .uns-target{font-size:1.6em;letter-spacing:2px}
+  .uns-slot,.uns-let{width:44px;height:44px;font-size:1.2em}
+  .write-card{padding:24px}
+  .write-card .wc-trans{font-size:1.4em}
+  .write-input{font-size:1.2em;padding:16px}
+  .ws-cell{width:28px;height:28px;font-size:0.75em}
+  .btn-p{padding:12px 24px;font-size:1em}
+  .btn-s{padding:10px 18px;font-size:0.9em}
+  .card-info{padding:16px;font-size:0.9em}
 }
 </style>
 </head>
@@ -209,10 +231,10 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#0f0c29,#
     <nav class="sidebar-nav" id="sidebarNav">
       <button class="nav-btn active" onclick="showTask('flashcards',this)"><span class="nav-icon">🃏</span><span>Flashcards</span><span class="nav-num" id="n-flashcards">0</span></button>
       <button class="nav-btn" onclick="showTask('quiz',this)"><span class="nav-icon">❓</span><span>Quiz</span><span class="nav-num" id="n-quiz">0</span></button>
-      <button class="nav-btn" onclick="showTask('match',this)"><span class="nav-icon"></span><span>Match</span><span class="nav-num" id="n-match">0</span></button>
+      <button class="nav-btn" onclick="showTask('match',this)"><span class="nav-icon">🔄</span><span>Match</span><span class="nav-num" id="n-match">0</span></button>
       <button class="nav-btn" onclick="showTask('bingo',this)"><span class="nav-icon">🎱</span><span>Bingo</span><span class="nav-num" id="n-bingo">0</span></button>
       <button class="nav-btn" onclick="showTask('flashlight',this)"><span class="nav-icon">🔦</span><span>Flashlight</span><span class="nav-num" id="n-flashlight">0</span></button>
-      <button class="nav-btn" onclick="showTask('wordsearch',this)"><span class="nav-icon"></span><span>Word Search</span><span class="nav-num" id="n-wordsearch">0</span></button>
+      <button class="nav-btn" onclick="showTask('wordsearch',this)"><span class="nav-icon">🔍</span><span>Word Search</span><span class="nav-num" id="n-wordsearch">0</span></button>
       <button class="nav-btn" onclick="showTask('oddone',this)"><span class="nav-icon">🎯</span><span>Odd One Out</span><span class="nav-num" id="n-oddone">0</span></button>
       <button class="nav-btn" onclick="showTask('unscramble',this)"><span class="nav-icon">🧩</span><span>Unscramble</span><span class="nav-num" id="n-unscramble">0</span></button>
       <button class="nav-btn" onclick="showTask('write',this)"><span class="nav-icon">✏️</span><span>Write</span><span class="nav-num" id="n-write">0</span></button>
@@ -223,7 +245,7 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#0f0c29,#
 <script>
 const W=[
 {e:"barn",t:"(n)",r:"сарай, коровник",em:"🏚️",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/117508aba-eb28-404b-b739-02dc24d8b693.png"},
-{e:"facilities",t:"(n pl)",r:"оборудование, приспособления",em:"⚙️",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1ffab4541-b858-4a99-8963-a6922e18b6c7.png"},
+{e:"facilities",t:"(n pl)",r:"оборудование, приспособления",em:"️",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1ffab4541-b858-4a99-8963-a6922e18b6c7.png"},
 {e:"farmyard",t:"(n)",r:"двор фермы",em:"🌾",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/16019939c-de49-4b2f-b59a-ba1ac994ed84.png"},
 {e:"feed",t:"(v)",r:"кормить",em:"🌽",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1790a5ba7-ed48-4733-9522-04ede10dce0d.png"},
 {e:"free",t:"(adj)",r:"свободный",em:"🕊️",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/17956f86a-31e7-4012-a4f2-43b0a76f3851.png"},
@@ -237,34 +259,34 @@ const W=[
 {e:"landscape",t:"(n)",r:"пейзаж",em:"️",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/12c8dd9bc-eb6e-44eb-8698-dcf48af1f04c.png"},
 {e:"lonely",t:"(adj)",r:"одинокий",em:"😔",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/19a241ec0-da12-4f23-b39f-ecd3441c775f.png"},
 {e:"lovely",t:"(adj)",r:"прекрасный, чудесный",em:"💕",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1e946bb3c-bd5a-4ae7-ba92-7ee4beaaf2a2.png"},
-{e:"milk",t:"(v)",r:"доить",em:"🥛",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1e8def4ca-b86a-4862-ae6d-a23f7184b174.png"},
+{e:"milk",t:"(v)",r:"доить",em:"",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1e8def4ca-b86a-4862-ae6d-a23f7184b174.png"},
 {e:"miss",t:"(v)",r:"скучать",em:"💭",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1d6eba0b3-d886-4cf5-965a-4d760fbcccc5.png"},
-{e:"noisy",t:"(adj)",r:"шумный",em:"",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1221e7575-147b-4e53-9f02-a16f7a75d823.png"},
+{e:"noisy",t:"(adj)",r:"шумный",em:"🔊",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1221e7575-147b-4e53-9f02-a16f7a75d823.png"},
 {e:"quiet",t:"(adj)",r:"тихий",em:"🤫",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1db06bbf5-f5dc-4c74-81c9-c1e0314c5bf0.png"},
 {e:"relaxed",t:"(adj)",r:"расслабленный",em:"",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/10dabd670-555b-442a-b439-bf5b4135e6f8.png"},
 {e:"stressed",t:"(adj)",r:"подавленный",em:"😰",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/188f24de8-1c1e-4b35-84b7-e380d6d1faea.png"},
-{e:"swap",t:"(v)",r:"менять(ся); обмениваться(ся)",em:"",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/18deccabc-f603-42f6-b6c8-db7757ef7585.png"},
+{e:"swap",t:"(v)",r:"менять(ся); обмениваться(ся)",em:"🔄",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/18deccabc-f603-42f6-b6c8-db7757ef7585.png"},
 {e:"tired",t:"(adj)",r:"уставший",em:"😴",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/10afd0d06-f29f-4872-ac57-68d47de4d9cb.png"},
-{e:"urban",t:"(adj)",r:"городской",em:"️",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1c673d0bf-153b-4671-a433-8c998c103236.png"},
+{e:"urban",t:"(adj)",r:"городской",em:"🏙️",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1c673d0bf-153b-4671-a433-8c998c103236.png"},
 {e:"worried",t:"(adj)",r:"обеспокоенный",em:"😟",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/11f773fee-c50a-4cc9-b9a0-e01d791bd4ee.png"},
 {e:"close at hand",t:"(phr)",r:"близко, рукой подать",em:"👐",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/14e8dc947-5191-4cde-9c76-9d3f17c1abd8.png"},
 {e:"constant noise & pollution",t:"(phr)",r:"постоянный шум и загрязнение",em:"🌫️",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1442a2602-599a-4356-91f4-02d6559433d3.png"},
 {e:"convenient public transport",t:"(phr)",r:"удобный общественный транспорт",em:"🚌",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1137669cc-c81c-42d1-89ba-6ce6a454182b.png"},
 {e:"crowded streets",t:"(phr)",r:"переполненные улицы",em:"👥",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1253c498f-84cf-4579-a973-5edfc2a728e1.png"},
 {e:"heavy traffic",t:"(phr)",r:"оживленное движение",em:"🚗",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/112c68c3e-ff11-452d-bed8-428c4c5212fb.png"},
-{e:"high cost of living",t:"(phr)",r:"высокая стоимость жизни",em:"💰",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1c7d9bae6-26e8-4f25-a56c-31b450d1bb74.png"},
-{e:"high quality lifestyle",t:"(phr)",r:"высокий уровень жизни",em:"✨",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/184e39844-83d6-45f4-b484-43e972c1946a.png"},
-{e:"high/low rate of unemployment",t:"(phr)",r:"высокий/низкий уровень безработицы",em:"📊",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/150e0f85a-5f15-49ea-9f7a-84d002c36d5d.png"},
-{e:"hustle and bustle",t:"(phr)",r:"толчея и суета",em:"🏃",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/178a42ecf-eeca-484a-96a7-21337b8d4ce3.png"},
-{e:"lead (un)healthy lifestyle",t:"(phr)",r:"вести (не)здоровый образ жизни",em:"‍♂️",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/117380332-acbe-4b9b-8fb1-e7f0e3f5b7c6.png"},
-{e:"peace and quiet",t:"(phr)",r:"тишина и спокойствие",em:"🌸",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/13a3812eb-77c4-40b7-984d-c145c6517132.png"}
+{e:"high cost of living",t:"(phr)",r:"высокая стоимость жизни",em:"💰",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1d9cceb75-6586-45f6-ae57-5601002c4046.png"},
+{e:"high quality lifestyle",t:"(phr)",r:"высокий уровень жизни",em:"✨",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1c6f60683-a4c9-4d68-8c11-114f437e93b2.png"},
+{e:"high/low rate of unemployment",t:"(phr)",r:"высокий/низкий уровень безработицы",em:"📊",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/10a93ce44-3b6a-4d93-9509-596c69d85830.png"},
+{e:"hustle and bustle",t:"(phr)",r:"толчея и суета",em:"🏃",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1fe48b0d8-6c81-4076-b8ef-6de80ee24eda.png"},
+{e:"lead (un)healthy lifestyle",t:"(phr)",r:"вести (не)здоровый образ жизни",em:"🏃‍️",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/11244f656-4479-4131-9e9b-e68064f4adec.png"},
+{e:"peace and quiet",t:"(phr)",r:"тишина и спокойствие",em:"️",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1bd948908-c9e4-4bfd-be2c-5c61e2d0951d.png"}
 ];
 
 const ODD_GROUPS=[
   {name:"🏙️ Городские слова vs деревенские",
    main:["urban","crowded streets","heavy traffic","high cost of living","hustle and bustle","constant noise & pollution","convenient public transport"],
    odd:["barn","farmyard","milk","landscape"]},
-  {name:" Деревенские слова vs городские",
+  {name:"🌾 Деревенские слова vs городские",
    main:["barn","farmyard","milk","landscape","hometown"],
    odd:["urban","heavy traffic","crowded streets"]},
   {name:"😊 Положительные эмоции vs отрицательные",
@@ -282,10 +304,10 @@ const ODD_GROUPS=[
   {name:"⚡ Глаголы vs существительные",
    main:["feed","milk","miss","swap"],
    odd:["barn","farmyard","landscape","guest","hometown","facilities"]},
-  {name:"🏘️ Места vs эмоции",
+  {name:"️ Места vs эмоции",
    main:["barn","farmyard","hometown","landscape"],
    odd:["happy","stressed","worried","lonely","tired"]},
-  {name:"🚗 Транспорт и город vs природа",
+  {name:" Транспорт и город vs природа",
    main:["heavy traffic","crowded streets","convenient public transport","urban"],
    odd:["landscape","barn","farmyard","quiet","peace and quiet"]},
   {name:"💰 Уровень жизни vs простые слова",
@@ -345,7 +367,7 @@ function playErrorSound(){
   }catch(e){}
 }
 
-(function(){const c=document.getElementById('particles');const em=['🏙️','🌾','🐭','🏚️','🌫️','🚌','','🕊️','🥛',''];for(let i=0;i<12;i++){const p=document.createElement('div');p.className='particle';p.textContent=em[Math.floor(Math.random()*em.length)];p.style.left=Math.random()*100+'%';p.style.animationDuration=(10+Math.random()*14)+'s';p.style.animationDelay=Math.random()*10+'s';p.style.fontSize=(18+Math.random()*20)+'px';c.appendChild(p)}})();
+(function(){const c=document.getElementById('particles');const em=['🏙️','🌾','🐭','','🏚️','️','🌫️','🚌','🚗','🕊️','',''];for(let i=0;i<12;i++){const p=document.createElement('div');p.className='particle';p.textContent=em[Math.floor(Math.random()*em.length)];p.style.left=Math.random()*100+'%';p.style.animationDuration=(10+Math.random()*14)+'s';p.style.animationDelay=Math.random()*10+'s';p.style.fontSize=(18+Math.random()*20)+'px';c.appendChild(p)}})();
 
 function showTask(task,btn){
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
@@ -365,7 +387,7 @@ function initFlashcards(container){
     const imgHtml=w.img?`<img class="fc-img" src="${w.img}" alt="${w.e}" loading="lazy">`:`<div style="font-size:3em;margin-bottom:8px">${w.em}</div>`;
     const imgBack=w.img?`<img class="fc-img" src="${w.img}" alt="${w.e}" loading="lazy">`:`<div style="font-size:3em;margin-bottom:8px">${w.em}</div>`;
     html+=`<div class="fc-card" id="fc${i}" onclick="fcFlip(${i})">
-      <button class="fc-audio" onclick="event.stopPropagation();speak('${w.e.replace(/'/g,"\\'")}','en-US')" title="Прослушать">🔊</button>
+      <button class="fc-audio" onclick="event.stopPropagation();speak('${w.e.replace(/'/g,"\\'")}','en-US')">🔊</button>
       <div class="fc-card-inner">
         <div class="fc-front">${imgHtml}<div class="fc-word">${w.e}</div><div class="fc-type">${w.t}</div><div class="fc-hint">нажми для перевода</div></div>
         <div class="fc-back">${imgBack}<div class="fc-trans">${w.r}</div><div class="fc-en">${w.e}</div></div>
@@ -391,7 +413,7 @@ function initQuiz(container){
     container.innerHTML=`
       <div class="task-header"><div class="task-title">❓ Quiz</div><div class="task-score">${idx}/36</div></div>
       <div class="quiz-progress">${dots}</div>
-      <div class="quiz-card"><h2>${w.e}</h2><div class="qtype">${w.t}</div><button class="btn-s" onclick="speak('${w.e.replace(/'/g,"\\'")}','en-US')" style="margin-top:10px"> Послушать</button></div>
+      <div class="quiz-card"><h2>${w.e}</h2><div class="qtype">${w.t}</div><button class="btn-s" onclick="speak('${w.e.replace(/'/g,"\\'")}','en-US')" style="margin-top:10px">🔊 Послушать</button></div>
       <div class="quiz-opts">${opts.map(o=>`<button class="quiz-opt" onclick="qCheck(this,'${o.replace(/'/g,"\\'")}','${w.r.replace(/'/g,"\\'")}')">${o}</button>`).join('')}</div>
       <div class="fb" id="fb"></div>`;
   }
@@ -476,7 +498,7 @@ function initBingo(container){
   }).join('');
 
   container.innerHTML=`
-    <div class="task-header"><div class="task-title"> Bingo</div><div class="task-score" id="bSc">0 / 25</div></div>
+    <div class="task-header"><div class="task-title">🎱 Bingo</div><div class="task-score" id="bSc">0 / 25</div></div>
     <div class="bingo-layout">
       <div class="bingo-caller-panel">
         <div style="font-weight:700;margin-bottom:8px;font-size:1.1em">🔊 Слушай слово!</div>
@@ -558,7 +580,7 @@ function initFlashlight(container){
     const displayWords=sh([w,...sh(W.filter(x=>x.e!==w.e)).slice(0,19)]);
     const wordsHtml=displayWords.map((dw)=>`<span class="fl-word" data-word="${dw.e.replace(/"/g,'&quot;')}" onclick="flWordClick(this,'${dw.e.replace(/'/g,"\\'")}','${w.e.replace(/'/g,"\\'")}')">${dw.e}</span>`).join('');
     container.innerHTML=`
-      <div class="task-header"><div class="task-title">🔦 Flashlight</div><div class="task-score">${idx}/36</div></div>
+      <div class="task-header"><div class="task-title"> Flashlight</div><div class="task-score">${idx}/36</div></div>
       <div class="fl-container" id="flOv" onmousemove="flMove(event)" ontouchmove="flMoveT(event)">
         <div class="fl-words">${wordsHtml}</div>
         <div class="fl-light" id="flLt" style="display:none"></div>
@@ -634,9 +656,9 @@ function initOddOne(container){
     const groupList=sh([...four,oddItem]);
     window._oddAns=oddItem;
     container.innerHTML=`
-      <div class="task-header"><div class="task-title">🎯 Odd One Out</div><div class="task-score">${idx}/36</div></div>
+      <div class="task-header"><div class="task-title"> Odd One Out</div><div class="task-score">${idx}/36</div></div>
       <div class="card-info">${group.name}. <b>Какое слово лишнее?</b> Выбери одно.</div>
-      <div class="odd-row">${groupList.map(w=>{const wo=W.find(x=>x.e===w);const em=wo?wo.em:'';const imgHtml=wo&&wo.img?`<img class="odd-img" src="${wo.img}" alt="${w}" loading="lazy">`:`<div class="odd-emoji">${em}</div>`;return`<div class="odd-card" onclick="oddCheck(this,'${w.replace(/'/g,"\\'")}')">${imgHtml}<div class="odd-word">${w}</div><div class="odd-trans">${wo?wo.r:''}</div></div>`}).join('')}</div>
+      <div class="odd-row">${groupList.map(w=>{const wo=W.find(x=>x.e===w);const em=wo?wo.em:'🐭';const imgHtml=wo&&wo.img?`<img class="odd-img" src="${wo.img}" alt="${w}" loading="lazy">`:`<div class="odd-emoji">${em}</div>`;return`<div class="odd-card" onclick="oddCheck(this,'${w.replace(/'/g,"\\'")}')">${imgHtml}<div class="odd-word">${w}</div><div class="odd-trans">${wo?wo.r:''}</div></div>`}).join('')}</div>
       <div class="fb" id="fb"></div>`;
   }
   window.oddCheck=function(el,sel){
@@ -667,7 +689,7 @@ function initUnscramble(container){
       }
     }
     container.innerHTML=`
-      <div class="task-header"><div class="task-title"> Unscramble</div><div class="task-score">${idx}/36</div></div>
+      <div class="task-header"><div class="task-title">🧩 Unscramble</div><div class="task-score">${idx}/36</div></div>
       <div class="quiz-card">
         <div style="font-size:1.2em;font-weight:700;color:#a0a0c0;margin-bottom:8px">Составь английское слово/фразу:</div>
         <div class="uns-target">${targetDisplay}</div>
@@ -753,7 +775,7 @@ function initWrite(container){
     const w=order[idx];const cor=w.e.toLowerCase();
     inp.style.pointerEvents='none';
     if(ans===cor){inp.classList.add('right');document.getElementById('fb').innerHTML='✅';document.getElementById('fb').className='fb ok';correct++;addXP(14);updStreak(true);markLearned(w.r);playSuccessSound()}
-    else{inp.classList.add('wrong');document.getElementById('fb').innerHTML=' '+w.e;document.getElementById('fb').className='fb no';updStreak(false);playErrorSound()}
+    else{inp.classList.add('wrong');document.getElementById('fb').innerHTML='❌ '+w.e;document.getElementById('fb').className='fb no';updStreak(false);playErrorSound()}
     setTimeout(()=>{idx++;render()},1500);
   };
   render();
